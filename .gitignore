@@ -1,0 +1,13 @@
+# --- Python / pytest ---
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+
+# --- Node.js ---
+node_modules/
+
+# --- Databases ---
+*.db
+*.sqlite
+*.sqlite3
