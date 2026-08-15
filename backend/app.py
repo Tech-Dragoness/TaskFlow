@@ -5,6 +5,11 @@ from flask_cors import CORS
 
 import database as db
 
+# seed.py lives one directory up (project root), so add that directory
+# to sys.path before importing it.
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
 def create_app(db_path=None):
     app = Flask(__name__)
@@ -113,14 +118,12 @@ def create_app(db_path=None):
     return app
 
 
-# Module-level `app` so a production WSGI server (e.g. `gunicorn app:app`) can
-# import it directly -- gunicorn never executes the __main__ block below.
 app = create_app()
-# init_db() uses CREATE TABLE IF NOT EXISTS, so it's always safe to call: it
-# never wipes existing data, and it guarantees the schema exists on every
-# process start (local dev, gunicorn on Render, etc.) instead of only when
-# the db file happens to be missing.
 db.init_db()
+
+if db.has_any_board(app.config["DB_PATH"]) is False:
+    from seed import seed
+    seed()
 
 if __name__ == "__main__":
     print(f"Using database at: {db.DB_PATH}")

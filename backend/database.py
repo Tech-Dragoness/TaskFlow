@@ -198,3 +198,10 @@ def get_tasks_by_priority(board_id, priority, db_path=None):
     ).fetchall()
     conn.close()
     return [dict(r) for r in rows]
+
+# Checking if the table is empty
+def has_any_board(db_path=None):
+    conn = get_connection(db_path)
+    row = conn.execute("SELECT 1 FROM boards LIMIT 1").fetchone()
+    conn.close()
+    return row is not None
