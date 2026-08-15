@@ -13,11 +13,12 @@ task-board/
 ├── backend/
 │   ├── app.py
 │   ├── database.py
+│   ├── seed.py
 │   ├── schema.sql
 │   ├── requirements.txt
 │   └── tests/
 │       └── test_app.py
-├── frontend/                 
+├── frontend/
 │   ├── src/
 │   │   ├── main.jsx
 │   │   ├── App.jsx
@@ -30,9 +31,8 @@ task-board/
 │   │       ├── TaskModal.jsx
 │   │       ├── FilterBar.jsx
 │   │       └── ErrorBanner.jsx
-│   └── package.json          
+│   └── package.json
 └── README.md
-└── seed.py
 
 ## Setup
 
