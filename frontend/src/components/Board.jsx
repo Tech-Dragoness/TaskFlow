@@ -59,7 +59,6 @@ export default function Board() {
     }
   };
 
-  // Opens the custom confirmation dialog instead of deleting immediately.
   const requestDeleteTask = (taskId) => {
     setPendingDeleteId(taskId);
   };
@@ -107,7 +106,9 @@ export default function Board() {
     }
   };
 
-  // Fetches the next page of tasks for one column (lazy loading / "Load more").
+  // Fetches the next page of tasks for one column (lazy loading). Called both
+  // by the manual "Load more" button and automatically by Column's scroll
+  // sentinel (including right after a move-out shrinks the loaded list).
   const handleLoadMore = async (columnId) => {
     const col = board.columns.find((c) => c.id === columnId);
     if (!col || !col.has_more) return;
@@ -116,7 +117,9 @@ export default function Board() {
       setBoard((prev) => {
         const next = structuredClone(prev);
         const target = next.columns.find((c) => c.id === columnId);
-        target.tasks = [...target.tasks, ...page.tasks];
+        const existingIds = new Set(target.tasks.map((t) => t.id));
+        const newTasks = page.tasks.filter((t) => !existingIds.has(t.id));
+        target.tasks = [...target.tasks, ...newTasks];
         target.total_count = page.total_count;
         target.has_more = page.has_more;
         return next;
@@ -136,10 +139,6 @@ export default function Board() {
   if (loading) return <div className="status-message">Loading board…</div>;
   if (!board) return <ErrorBanner message={error} onClose={() => setError("")} />;
 
-  // High priority always first, then Medium, then Low. Array.prototype.sort is
-  // stable in modern JS engines, so within each group the existing order
-  // (newest first) is preserved -- this is purely a display-order concern and
-  // doesn't touch how tasks are fetched, paginated, or stored on the backend.
   const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
   const byPriorityGroup = (a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority];
 

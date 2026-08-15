@@ -68,7 +68,7 @@ body {
 }
 
 .board { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; }
-.column { background: var(--column-bg); border-radius: var(--radius); padding: 12px; min-width: 280px; flex: 1; border: 1px solid var(--border); }
+.column { background: var(--column-bg); border-radius: var(--radius); padding: 12px; min-width: 280px; flex: 1; border: 1px solid var(--border); display: flex; flex-direction: column; }
 .column-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .column-header h2 { font-size: 1rem; margin: 0; color: var(--text); }
 

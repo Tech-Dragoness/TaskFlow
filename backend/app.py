@@ -113,9 +113,15 @@ def create_app(db_path=None):
     return app
 
 
+# Module-level `app` so a production WSGI server (e.g. `gunicorn app:app`) can
+# import it directly -- gunicorn never executes the __main__ block below.
+app = create_app()
+# init_db() uses CREATE TABLE IF NOT EXISTS, so it's always safe to call: it
+# never wipes existing data, and it guarantees the schema exists on every
+# process start (local dev, gunicorn on Render, etc.) instead of only when
+# the db file happens to be missing.
+db.init_db()
+
 if __name__ == "__main__":
-    app = create_app()
-    if not os.path.exists(db.DB_PATH):
-        # Fresh clone safety net: creates schema only. Run seed.py for sample data.
-        db.init_db()
+    print(f"Using database at: {db.DB_PATH}")
     app.run(debug=True, port=5000)
