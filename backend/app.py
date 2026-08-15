@@ -5,11 +5,6 @@ from flask_cors import CORS
 
 import database as db
 
-# seed.py lives one directory up (project root), so add that directory
-# to sys.path before importing it.
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
 
 def create_app(db_path=None):
     app = Flask(__name__)
