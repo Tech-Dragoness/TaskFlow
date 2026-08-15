@@ -9,6 +9,7 @@ A small Kanban-style task board: React (Vite) frontend, Python (Flask) backend, 
 
 ## Folder structure
 
+```
 task-board/
 ├── backend/
 │   ├── app.py
@@ -33,6 +34,7 @@ task-board/
 │   │       └── ErrorBanner.jsx
 │   └── package.json
 └── README.md
+```
 
 ## Setup
 
